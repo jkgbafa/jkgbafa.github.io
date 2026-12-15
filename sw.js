@@ -1,12 +1,12 @@
 const STATIC_FRONTEND=true;
-const CACHE='virtuous-shell-1793216071552';
+const CACHE='virtuous-shell-1797368765752';
 self.addEventListener('install',event=>{event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  const assets=STATIC_FRONTEND?await fetch('/shell-assets.json').then(r=>r.json()):['/offline.html','/icons/ribbon-v.png'];
  await cache.addAll(assets);
  await self.skipWaiting();
 })());});
-self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('virtuous-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 // Only the public Pages shell is cached. Keys/private content stay in IndexedDB;
 // server API responses and authenticated server pages are never cached here.
 self.addEventListener('fetch',event=>{
